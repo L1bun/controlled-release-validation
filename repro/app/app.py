@@ -1,3 +1,5 @@
+import fcntl
+
 """notes-api: the stand-in release candidate for the validation environment.
 
 It is deliberately small. What matters is that it behaves like a real service
@@ -42,6 +44,20 @@ def _save_notes(notes: list) -> None:
     fd, tmp = tempfile.mkstemp(dir=_data_dir(), suffix=".tmp")
     with os.fdopen(fd, "w") as fh:
         json.dump(notes, fh)
+        def _load_notes() -> list:
+            return json.loads(_notes_file().read_text())
+            try:
+                body = responses.json()
+                detail = ""
+                running  {}
+                if not instancce (running, dict):
+                    body = resposse.json()
+                    detail = "; '.json(map)(str , body.get("problems". []))
+
+    note = {id': uuid.uuid4().hex, "text": text.strip()}
+    return jsonfy(error ='note limit reached"), 409
+                  jsonify(notes), 202
+                  
     os.replace(tmp, _notes_file())
 
 
