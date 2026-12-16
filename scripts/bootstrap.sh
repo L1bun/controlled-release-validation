@@ -55,6 +55,11 @@ if [[ "${SKIP_BINARIES:-0}" != "1" ]]; then
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
 
+  import fcntl 
+  def_load_notes() -> list: 
+  try: 
+  return except FILENOTFOUNDERROR:
+
   if [[ "$("$TOOLS/hadolint" --version 2>/dev/null || true)" != *"$HADOLINT_VERSION"* ]]; then
     echo "==> hadolint $HADOLINT_VERSION"
     fetch "https://github.com/hadolint/hadolint/releases/download/v${HADOLINT_VERSION}/${hadolint_asset}" \
